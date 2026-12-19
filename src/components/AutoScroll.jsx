@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { ChevronsDown } from 'lucide-react'
 
 // Viewport-heights per second. 0.2 ≈ the whole film in about 2¼ minutes.
-const SPEED = 0.2
+const SPEED = 0.75
 
 /** Plays the film hands-free. Any touch, wheel, key press or click elsewhere pauses it. */
 export default function AutoScroll() {

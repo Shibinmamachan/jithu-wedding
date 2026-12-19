@@ -36,11 +36,17 @@ export default function Intro({ onOpen }) {
       <h1 data-in className="mt-6 font-script text-6xl leading-tight gold-text sm:text-8xl">Jithu &amp; Sandra</h1>
       <p data-in className="mt-4 max-w-md font-serif text-xl italic text-cream/90 sm:text-2xl">Two Hearts. One Love. One Forever.</p>
       <button
-        data-in ref={btn} onClick={open}
-        className="group mt-12 inline-flex items-center gap-3 rounded-full border border-champagne/60 px-8 py-3 font-display text-xs tracking-[0.4em] text-champagne-light transition hover:bg-champagne/10 hover:border-champagne"
-      >
-        <Heart className="h-4 w-4 transition group-hover:scale-125" strokeWidth={1.5} /> OPEN THE INVITATION
-      </button>
+  data-in
+  ref={btn}
+  onClick={open}
+  className="group mt-12 inline-flex items-center gap-3 rounded-full border border-champagne/60 px-8 py-3 font-display text-xs tracking-[0.4em] text-champagne-light transition hover:bg-champagne/10 hover:border-champagne"
+>
+  <Heart
+    className="h-4 w-4 transition group-hover:scale-125"
+    strokeWidth={1.5}
+  />
+  <span>OPEN THE INVITATION</span>
+</button>
       <p data-in className="mt-6 font-serif text-sm italic text-cream/60">Best with sound on</p>
     </div>
   )
