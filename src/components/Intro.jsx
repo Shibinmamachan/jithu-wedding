@@ -15,7 +15,7 @@ export default function Intro({ onOpen }) {
     Object.values(images).forEach((src) => { const i = new Image(); i.decoding = 'async'; i.src = src })
     const ctx = gsap.context(() => {
       gsap.from('[data-in]', {
-        opacity: 0, y: 22, filter: 'blur(10px)', duration: 2, stagger: 0.7, ease: 'power3.out', delay: 0.4,
+        opacity: 0, y: 22, filter: 'blur(10px)', duration: 1.2, stagger: 0.3, ease: 'power3.out', delay: 0.2,
       })
     }, root)
     return () => ctx.revert()
@@ -36,18 +36,11 @@ export default function Intro({ onOpen }) {
       <h1 data-in className="mt-6 font-script text-6xl leading-tight gold-text sm:text-8xl">Jithu &amp; Sandra</h1>
       <p data-in className="mt-4 max-w-md font-serif text-xl italic text-cream/90 sm:text-2xl">Two Hearts. One Love. One Forever.</p>
       <button
-  data-in
-  ref={btn}
-  onClick={open}
-  className="group mt-12 inline-flex items-center gap-3 rounded-full border border-champagne/60 px-8 py-3 font-display text-xs tracking-[0.4em] text-champagne-light transition hover:bg-champagne/10 hover:border-champagne"
->
-  <Heart
-    className="h-4 w-4 transition group-hover:scale-125"
-    strokeWidth={1.5}
-  />
-  <span>OPEN THE INVITATION</span>
-</button>
-      <p data-in className="mt-6 font-serif text-sm italic text-cream/60">Best with sound on</p>
+        data-in ref={btn} onClick={open}
+        className="group mt-12 inline-flex items-center gap-3 rounded-full bg-gradient-to-b from-champagne-light to-champagne px-12 py-4 font-display text-sm font-semibold tracking-[0.5em] text-black shadow-[0_0_35px_rgba(212,175,55,0.55)] transition hover:scale-105 hover:shadow-[0_0_55px_rgba(212,175,55,0.8)] active:scale-95 animate-pulse"
+      >
+        <Heart className="h-4 w-4 fill-black transition group-hover:scale-125" strokeWidth={1.5} /> OPEN
+      </button>
     </div>
   )
 }
