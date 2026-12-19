@@ -8,38 +8,47 @@ import { images } from '../assets/images'
 /** Black gate screen. The visitor's tap unlocks audio (browsers require a gesture) and starts the film. */
 export default function Intro({ onOpen }) {
   const root = useRef(null)
-  const btn = useRef(null)
+  const done = useRef(false)
 
   useEffect(() => {
     // warm the cache while the visitor reads the first screen
     Object.values(images).forEach((src) => { const i = new Image(); i.decoding = 'async'; i.src = src })
+    // fade + rise only (no blur filters: they stutter on phones)
     const ctx = gsap.context(() => {
-      gsap.from('[data-in]', {
-        opacity: 0, y: 22, filter: 'blur(10px)', duration: 1.2, stagger: 0.3, ease: 'power3.out', delay: 0.2,
-      })
+      gsap.fromTo('[data-in]', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.2, ease: 'power2.out', clearProps: 'transform' })
     }, root)
     return () => ctx.revert()
   }, [])
 
   const open = () => {
-    btn.current.disabled = true
-    audio.start()
-    gsap.timeline({ onComplete: onOpen })
-      .to('[data-in]', { opacity: 0, y: -12, duration: 0.9, stagger: 0.08, ease: 'power2.in' })
-      .to(root.current, { opacity: 0, duration: 1.4, ease: 'power1.inOut' }, '-=0.3')
+    if (done.current) return
+    done.current = true
+    try { audio.start() } catch (e) { /* music is optional, never block the film */ }
+    const finish = () => onOpen()
+    const fallback = setTimeout(finish, 1800) // safety net if the animation is ever interrupted
+    gsap.to(root.current, {
+      opacity: 0, duration: 1, ease: 'power1.inOut',
+      onComplete: () => { clearTimeout(fallback); finish() },
+    })
   }
 
   return (
-    <div ref={root} className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black px-6 text-center">
-      <GoldParticles count={70} />
-      <p data-in className="font-display text-[0.7rem] tracking-[0.6em] text-champagne sm:text-sm">A WEDDING FILM</p>
-      <h1 data-in className="mt-6 font-script text-6xl leading-tight gold-text sm:text-8xl">Jithu &amp; Sandra</h1>
-      <p data-in className="mt-4 max-w-md font-serif text-xl italic text-cream/90 sm:text-2xl">Two Hearts. One Love. One Forever.</p>
+    <div
+      ref={root}
+      className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-y-auto bg-black px-6 py-8 text-center"
+      style={{ minHeight: '100dvh' }}
+    >
+      <GoldParticles count={50} />
+      <p data-in className="relative font-display text-[0.7rem] tracking-[0.5em] text-champagne sm:text-sm sm:tracking-[0.6em]">A WEDDING FILM</p>
+      <h1 data-in className="relative mt-5 font-script text-[clamp(3.4rem,17vw,7.5rem)] leading-tight gold-text">Jithu &amp; Sandra</h1>
+      <p data-in className="relative mt-3 max-w-md font-serif text-lg italic text-cream/90 sm:text-2xl">Two Hearts. One Love. One Forever.</p>
       <button
-        data-in ref={btn} onClick={open}
-        className="group mt-12 inline-flex items-center gap-3 rounded-full bg-gradient-to-b from-champagne-light to-champagne px-12 py-4 font-display text-sm font-semibold tracking-[0.5em] text-black shadow-[0_0_35px_rgba(212,175,55,0.55)] transition hover:scale-105 hover:shadow-[0_0_55px_rgba(212,175,55,0.8)] active:scale-95 animate-pulse"
+        type="button"
+        data-in
+        onClick={open}
+        className="open-btn relative z-10 mt-[clamp(1.5rem,6dvh,3.5rem)] inline-flex min-h-[52px] touch-manipulation items-center justify-center gap-3 rounded-full bg-gradient-to-b from-champagne-light to-champagne px-12 py-4 font-display text-sm font-semibold tracking-[0.5em] text-black active:scale-95"
       >
-        <Heart className="h-4 w-4 fill-black transition group-hover:scale-125" strokeWidth={1.5} /> OPEN
+        <Heart className="h-4 w-4 fill-black" strokeWidth={1.5} /> OPEN
       </button>
     </div>
   )

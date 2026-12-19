@@ -2,7 +2,6 @@ import { useRef } from 'react'
 import { motion, useTransform, useMotionValueEvent } from 'framer-motion'
 import { Bell, ChevronDown } from 'lucide-react'
 import CinematicScene, { SceneImage, Reveal, Caption, Sparkle, Vignette } from './CinematicScene'
-import { BotanicalCorners } from './Botanical'
 import GoldParticles from './GoldParticles'
 import FloatingPetals from './FloatingPetals'
 import { images } from '../assets/images'
@@ -23,15 +22,12 @@ function Opening({ p }) {
   const church = useTransform(p, [0.1, 0.42], [0, 1])
   const mist = useTransform(p, [0.12, 0.36, 0.72], [0, 0.9, 0])
   const dust = useTransform(p, [0, 0.5, 1], [1, 0.8, 0.4])
-  const flora = useTransform(p, [0.42, 0.7], [0, 1])
-  const floraScale = useTransform(p, [0.42, 0.7], [1.25, 1])
   const hint = useTransform(p, [0, 0.06], [1, 0])
   return (
     <>
       <SceneImage src={images.scene1} p={p} scale={[1.02, 1.55]} origin="55% 60%" opacity={church} eager />
       <motion.div className="mist absolute inset-0" style={{ opacity: mist }} />
       <motion.div className="absolute inset-0" style={{ opacity: dust }}><GoldParticles count={90} /></motion.div>
-      <motion.div className="absolute inset-0" style={{ opacity: flora, scale: floraScale }}><BotanicalCorners /></motion.div>
       <Vignette />
       <Caption>
         <Reveal p={p} at={[0.14, 0.48]}>Every love story is beautiful…</Reveal>

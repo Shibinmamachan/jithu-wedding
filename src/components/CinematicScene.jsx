@@ -41,6 +41,7 @@ export function SceneImage({
   const ty = useTransform(p, [0, 1], [`${y[0]}%`, `${y[1]}%`])
   const br = useTransform(p, [0, 1], bright)
   const filter = useMotionTemplate`brightness(${br})`
+  const animateBright = bright[0] !== bright[1]
   return (
     <motion.div className="absolute inset-0" style={{ opacity }}>
       <img
@@ -51,7 +52,7 @@ export function SceneImage({
         <div className="relative h-full aspect-[9/16] shrink-0 overflow-hidden md:[mask-image:linear-gradient(90deg,transparent,#000_14%,#000_86%,transparent)]">
           <motion.div
             className="absolute inset-0 will-change-transform"
-            style={{ scale: s, x: tx, y: ty, transformOrigin: origin, filter }}
+            style={{ scale: s, x: tx, y: ty, transformOrigin: origin, ...(animateBright ? { filter } : {}) }}
           >
             <img
               src={src} alt="" decoding="async" loading={eager ? 'eager' : 'lazy'}
@@ -82,10 +83,8 @@ export function Reveal({ p, at, variant = 'title', hold = false, className = '',
   const input = hold ? [a, a + f] : [a, a + f, b - f, b]
   const opacity = useTransform(p, input, hold ? [0, 1] : [0, 1, 1, 0])
   const y = useTransform(p, input, hold ? [26, 0] : [26, 0, 0, -18])
-  const blur = useTransform(p, input, hold ? [12, 0] : [12, 0, 0, 10])
-  const filter = useMotionTemplate`blur(${blur}px)`
   return (
-    <motion.div style={{ opacity, y, filter }} className={`${VARIANTS[variant]} ${className}`}>
+    <motion.div style={{ opacity, y }} className={`${VARIANTS[variant]} ${className}`}>
       {children}
     </motion.div>
   )
